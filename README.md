@@ -1,11 +1,22 @@
-# smd-app
+# smd-app: personal finance ledger
 
-Personal finance ledger for the command line: balances, spending and monthly reports from a CSV file.
+A finished personal finance ledger: balances, spending by category and monthly net income, from a command line, a web API and a dashboard.
+
+## What it does
+
+- Command line tool to import a CSV file, record transactions and show reports
+- REST API built with FastAPI
+- SQLite on a laptop, PostgreSQL with Docker Compose
+- Web dashboard for accounts and transactions
+- Money stored as whole cents, so there are no rounding errors
+- Tests with pytest, run by GitHub Actions
 
 ## Run it
 
+    uv run ledger import
     uv run ledger balance
     uv run ledger spending
+    uv run ledger months
 
 ## Run it with Docker
 
@@ -27,12 +38,6 @@ Needs Docker Desktop. From the root of the repository:
 5. Stop it with `docker compose down`. The data stays in the volume `pgdata`; `docker compose down -v` deletes it.
 
 The database URL and the allowed origins are read from the environment variables `DATABASE_URL` and `CORS_ORIGINS` (see `src/ledger/settings.py`).
-
-## Roadmap
-
-- Monthly report of income and spending
-- A database instead of a CSV file
-- A web API and a dashboard
 
 ## Author
 
